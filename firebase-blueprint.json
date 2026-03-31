@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Information about the user's personal brand and contact details.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The user's unique ID." },
+        "displayName": { "type": "string", "description": "The user's full name." },
+        "title": { "type": "string", "description": "Professional title (e.g., Software Engineer)." },
+        "bio": { "type": "string", "description": "A short self-introduction." },
+        "avatarUrl": { "type": "string", "description": "URL or base64 of the profile picture." },
+        "resumeUrl": { "type": "string", "description": "URL or base64 of the resume file." },
+        "email": { "type": "string", "description": "Contact email." },
+        "github": { "type": "string", "description": "GitHub profile URL." },
+        "linkedin": { "type": "string", "description": "LinkedIn profile URL." }
+      },
+      "required": ["uid", "displayName"]
+    },
+    "Experience": {
+      "title": "Experience",
+      "description": "A single work experience or educational milestone.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The owner's ID." },
+        "company": { "type": "string", "description": "Company or Institution name." },
+        "position": { "type": "string", "description": "Role or Degree." },
+        "startDate": { "type": "string", "description": "ISO date string." },
+        "endDate": { "type": "string", "description": "ISO date string or 'Present'." },
+        "description": { "type": "string", "description": "Key responsibilities or achievements." },
+        "category": { "type": "string", "enum": ["Work", "Education", "Other"], "description": "Type of experience." }
+      },
+      "required": ["uid", "company", "position", "startDate"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "A portfolio item showcasing a project.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The owner's ID." },
+        "title": { "type": "string", "description": "Project title." },
+        "description": { "type": "string", "description": "Brief project overview." },
+        "imageUrl": { "type": "string", "description": "Project thumbnail URL or base64." },
+        "link": { "type": "string", "description": "Live project or repo link." },
+        "category": { "type": "string", "description": "Project category (e.g., Web, Mobile, Design)." },
+        "tags": { "type": "array", "items": { "type": "string" }, "description": "Tech stack or keywords." }
+      },
+      "required": ["uid", "title", "description"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile documents."
+    },
+    "/experiences/{experienceId}": {
+      "schema": "Experience",
+      "description": "Work and education history."
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Portfolio projects."
+    }
+  }
+}
